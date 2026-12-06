@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"/themes.html","source":"/themes"},{"destination":"/index.html","source":"/:code(\\d{2})-:slug"}]}

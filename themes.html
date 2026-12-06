@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دعوت نامہ — رنگ منتخب کریں</title>
+<style>
+body{margin:0;background:#fff8f2;color:#3d2430;font-family:Georgia,serif;padding:28px 16px 48px}
+h1{text-align:center;color:#651c32;margin:0 0 6px;font-size:30px}
+p.sub{text-align:center;color:#654b50;margin:0 0 26px;font-size:18px}
+.grid{max-width:520px;margin:0 auto;display:grid;gap:14px}
+a.card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e6cdbd;border-radius:16px;padding:16px 18px;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(101,28,50,.07)}
+.code{font-family:ui-monospace,monospace;font-weight:700;font-size:20px;min-width:44px;text-align:center}
+.dots{display:flex;gap:6px}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid #ddd}
+.name{font-size:19px;font-weight:600}
+</style>
+</head>
+<body>
+<h1>رنگ منتخب کریں</h1>
+<p class="sub">ہر رنگ پر کلک کر کے دعوت نامہ دیکھیں، جو پسند آئے اس کا نمبر بتا دیں۔</p>
+<div class="grid" id="grid"></div>
+<script>
+const T=[
+["00","اصل ڈیزائن","/","#101d3a","#5c1628","#e6c87a"],
+["01","Burgundy & Champagne","/01-ahsan","#651C32","#C5A04A","#F9EDE8"],
+["02","Emerald & Ivory","/02-ahsan","#064B3C","#B08D42","#F0F3E9"],
+["03","Dusty Rose & Plum","/03-ahsan","#58304F","#B77C96","#F5E5EB"],
+["04","Midnight Navy & Champagne","/04-ahsan","#1D2D4F","#B49A62","#EEF0F5"],
+["05","Sage & Terracotta","/05-ahsan","#526B54","#B76E4C","#EEF0E5"],
+["06","Rosewood & Blush","/06-ahsan","#743B46","#B98278","#F6E6E4"],
+["07","Teal & Copper","/07-ahsan","#155E63","#B87345","#EAF2EF"],
+["08","Lavender & Violet","/08-ahsan","#51416F","#9C87BC","#F0EAF8"],
+["09","Black, Ivory & Antique Gold","/09-ahsan","#25211D","#B08D46","#F1ECE2"],
+["10","Peach & Deep Maroon","/10-ahsan","#6A2436","#C18A52","#FCE9DC"]
+];
+document.getElementById("grid").innerHTML=T.map(([c,n,u,a,b,d])=>
+`<a class="card" href="${u}"><span class="code">${c}</span><span class="dots"><span class="dot" style="background:${a}"></span><span class="dot" style="background:${b}"></span><span class="dot" style="background:${d}"></span></span><span class="name">${n}</span></a>`).join("");
+</script>
+</body>
+</html>

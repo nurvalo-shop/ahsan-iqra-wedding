@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--serif);color:var(--ink);background:linear-gradient(180deg,#f9e8e2,#f3d9d2 40%,#f9ece5);min-height:100vh;overflow-x:hidden}
+body{font-family:var(--serif);color:var(--ink);background:linear-gradient(180deg,var(--blush),var(--blush2) 40%,var(--ivory));min-height:100vh;overflow-x:hidden}
 body.locked{overflow:hidden}
 [dir="rtl"] body,body.urdu{font-family:var(--urdu)}
 body.urdu .body-text,body.urdu p,body.urdu label,body.urdu input,body.urdu select,body.urdu textarea,body.urdu button{font-family:var(--urdu);line-height:2}
@@ -35,7 +35,7 @@ body.urdu h2.script{font-family:var(--urdu);font-size:34px;line-height:1.9}
 .orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px auto;color:var(--gold)}
 .orn::before,.orn::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
-p.lead{font-size:20px;line-height:1.55;color:#5b3a46}
+p.lead{font-size:20px;line-height:1.55;color:var(--ink)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
@@ -46,14 +46,14 @@ p.lead{font-size:20px;line-height:1.55;color:#5b3a46}
 .float-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 
 /* envelope gate */
-#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 0%,#26386a 0%,var(--navy) 55%,#0a142c 100%);transition:opacity .9s ease,visibility .9s}
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 0%,var(--navy2) 0%,var(--navy) 55%,var(--navy) 100%);transition:opacity .9s ease,visibility .9s}
 #gate.open{opacity:0;visibility:hidden;pointer-events:none}
 .gate-inner{width:min(92vw,420px);text-align:center;color:#f5e9d5;padding:24px}
 .gate-inner .eyebrow{color:var(--gold2)}
 .gate-names{font-family:var(--script);font-size:56px;line-height:1.2;color:#fff}
 .gate-date{font-family:var(--caps);letter-spacing:.35em;margin:10px 0 30px;color:var(--gold2)}
 .envelope{position:relative;width:min(84vw,340px);height:220px;margin:0 auto 30px;perspective:900px}
-.env-body{position:absolute;inset:0;background:linear-gradient(160deg,#22355f,#14244a);border:1px solid rgba(230,200,122,.6);border-radius:10px;overflow:hidden}
+.env-body{position:absolute;inset:0;background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(230,200,122,.6);border-radius:10px;overflow:hidden}
 .env-body::before,.env-body::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 49.6%,rgba(230,200,122,.35) 50%,transparent 50.4%),linear-gradient(-115deg,transparent 49.6%,rgba(230,200,122,.35) 50%,transparent 50.4%)}
 .env-flap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#2b4170,#1a2c54);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s ease;z-index:2;border-bottom:1px solid rgba(230,200,122,.5)}
 #gate.opening .env-flap{transform:rotateX(178deg)}
@@ -72,7 +72,7 @@ p.lead{font-size:20px;line-height:1.55;color:#5b3a46}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7ecd9;background:
   radial-gradient(90% 55% at 50% 88%,rgba(230,180,110,.5),transparent 60%),
-  linear-gradient(180deg,#0d1834 0%,#1b2f5c 45%,#5a3350 78%,#8a5560 100%);padding:70px 28px 90px}
+  linear-gradient(180deg,var(--navy) 0%,var(--navy2) 45%,var(--wine) 78%,var(--maroon) 100%);padding:70px 28px 90px}
 .hero::before{content:"";position:absolute;inset:18px;border:1px solid rgba(230,200,122,.45);border-radius:220px 220px 18px 18px;pointer-events:none}
 .bismillah{font-family:var(--arabic);font-size:34px;color:var(--gold2);margin-bottom:22px;line-height:2.1;letter-spacing:0}
 .hero .welcome{font-size:20px;font-style:italic;max-width:320px;line-height:1.5}
@@ -101,8 +101,8 @@ body.urdu .hero h1{font-family:var(--urdu);font-size:44px;line-height:1.9}
 .verse .ref{font-family:var(--caps);letter-spacing:.3em;font-size:11px;color:var(--gold);margin-top:14px;text-transform:uppercase}
 
 /* events */
-.event{background:linear-gradient(180deg,#fff,#fdf3ec);border-top:1px solid #f0ddcf}
-.event.alt{background:linear-gradient(180deg,#fdf3ec,#fff)}
+.event{background:linear-gradient(180deg,#fff,var(--blush));border-top:1px solid #f0ddcf}
+.event.alt{background:linear-gradient(180deg,var(--blush),#fff)}
 .scratch-wrap{position:relative;width:min(78vw,300px);height:270px;margin:24px auto 8px}
 .scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 40%,#fff,#fbe9e2);border:1px solid #eed9c8;border-radius:24px;padding:18px}
 .scratch-under .d1{font-family:var(--script2);font-size:30px;color:var(--maroon)}
@@ -110,11 +110,11 @@ body.urdu .hero h1{font-family:var(--urdu);font-size:44px;line-height:1.9}
 .scratch-under .d3{font-size:19px}
 .scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:24px;touch-action:none;cursor:grab;transition:opacity .6s}
 .scratch-wrap.done canvas{opacity:0;pointer-events:none}
-.hint{font-size:16px;font-style:italic;color:#8a5f6d}
+.hint{font-size:16px;font-style:italic;color:var(--ink)}
 .venue{margin-top:20px}
 .venue .vlabel{font-family:var(--caps);letter-spacing:.3em;font-size:11px;color:var(--gold);text-transform:uppercase}
 .venue .vname{font-size:24px;font-weight:600;color:var(--maroon);margin:6px 0 2px}
-.venue .vaddr{font-size:18px;color:#5b3a46;line-height:1.5}
+.venue .vaddr{font-size:18px;color:var(--ink);line-height:1.5}
 .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-family:var(--caps);font-size:12px;letter-spacing:.12em;text-decoration:none;cursor:pointer;border:1px solid var(--gold);background:#fff;color:var(--maroon)}
 .btn.primary{background:linear-gradient(180deg,var(--wine),var(--maroon));color:#fff;border-color:var(--maroon)}
@@ -133,7 +133,7 @@ body.urdu .card h3{font-family:var(--urdu);font-size:26px;line-height:1.9}
 .timeline{list-style:none}
 .timeline li{display:flex;gap:16px;padding:10px 0;border-top:1px dashed #ecd8c6;font-size:19px;align-items:baseline}
 .timeline time{font-family:var(--caps);font-size:13px;color:var(--wine);min-width:86px;letter-spacing:.06em}
-.card .note{text-align:center;font-style:italic;margin-top:16px;color:#5b3a46;font-size:18px}
+.card .note{text-align:center;font-style:italic;margin-top:16px;color:var(--ink);font-size:18px}
 
 /* hosts */
 .host-name{font-size:26px;font-weight:600;color:var(--maroon)}
@@ -153,7 +153,7 @@ textarea{min-height:110px;resize:vertical}
 .err.show{display:block}
 #sendBtn{width:100%;padding:16px;font-size:14px}
 
-footer{background:linear-gradient(180deg,#fdf3ec,var(--blush));padding:64px 28px 90px;text-align:center}
+footer{background:linear-gradient(180deg,var(--ivory),var(--blush));padding:64px 28px 90px;text-align:center}
 footer .script{font-family:var(--script);font-size:54px;color:var(--maroon)}
 body.urdu footer .script{font-family:var(--urdu);font-size:34px;line-height:1.9}
 footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);margin:12px 0}
@@ -203,7 +203,7 @@ body.urdu .btn{letter-spacing:0}
     <p class="lead" id="introText"></p>
   </section>
 
-  <section id="countdown" class="reveal" style="background:#fdf3ec">
+  <section id="countdown" class="reveal" style="background:var(--blush)">
     <p class="eyebrow" data-t="countEyebrow"></p>
     <h2 class="script" data-t="countTitle"></h2>
     <div class="orn" aria-hidden="true">♥</div>
@@ -232,7 +232,7 @@ body.urdu .btn{letter-spacing:0}
     <div id="programCards"></div>
   </section>
 
-  <section id="hosts" class="reveal" style="background:#fdf3ec">
+  <section id="hosts" class="reveal" style="background:var(--blush)">
     <p class="eyebrow" data-t="hostsEyebrow"></p>
     <h2 class="script" data-t="hostsTitle"></h2>
     <div class="orn" aria-hidden="true">♥</div>
@@ -251,7 +251,7 @@ body.urdu .btn{letter-spacing:0}
     <p class="lead" data-t="transText"></p>
   </section>
 
-  <section id="rsvp" class="reveal" style="background:linear-gradient(180deg,#fdf3ec,#f9e8e2)">
+  <section id="rsvp" class="reveal" style="background:linear-gradient(180deg,var(--blush),var(--ivory))">
     <p class="eyebrow" data-t="rsvpEyebrow"></p>
     <h2 class="script" data-t="rsvpTitle"></h2>
     <div class="orn" aria-hidden="true">♥</div>
@@ -565,8 +565,8 @@ function initScratch(){
     canvas.width = w*dpr; canvas.height = h*dpr;
     const ctx = canvas.getContext("2d"); ctx.scale(dpr,dpr);
     const grad = ctx.createLinearGradient(0,0,w,h);
-    grad.addColorStop(0,"#e88ca2"); grad.addColorStop(.5,"#d95f83"); grad.addColorStop(1,"#b83a5e");
-    ctx.fillStyle = "#f6d9df"; ctx.fillRect(0,0,w,h);
+    const hc=window.__heart||["#e88ca2","#d95f83","#b83a5e"]; grad.addColorStop(0,hc[0]); grad.addColorStop(.5,hc[1]); grad.addColorStop(1,hc[2]);
+    ctx.fillStyle = (window.__heartBg||"#f6d9df"); ctx.fillRect(0,0,w,h);
     heartPath(ctx,w,h); ctx.fillStyle = grad; ctx.fill();
     ctx.strokeStyle = "rgba(195,154,59,.8)"; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,.85)";
@@ -598,6 +598,29 @@ function initScratch(){
     });
   });
 }
+
+
+/* ---------- color themes 01-10 (link code selects theme; no code = original) ---------- */
+const THEMES={
+"01":{ivory:"#FFF8F2",blush:"#F9EDE8",blush2:"#E6CDBD",maroon:"#651C32",wine:"#7a2a42",gold:"#805B16",gold2:"#C5A04A",navy:"#3d0f1e",navy2:"#651C32",ink:"#654B50",heart:["#e88ca2","#c94f72","#651C32"],heartBg:"#f6d9df"},
+"02":{ivory:"#FAF8F0",blush:"#F0F3E9",blush2:"#D9D0B5",maroon:"#064B3C",wine:"#0a6b54",gold:"#80601C",gold2:"#B08D42",navy:"#032e24",navy2:"#064B3C",ink:"#3F5148",heart:["#7fb8a4","#2e8b6e","#064B3C"],heartBg:"#dcebe2"},
+"03":{ivory:"#FFF7F8",blush:"#F5E5EB",blush2:"#E4C7D4",maroon:"#58304F",wine:"#75436a",gold:"#854C69",gold2:"#B77C96",navy:"#351c30",navy2:"#58304F",ink:"#684E60",heart:["#e3aec6","#c47ba0","#58304F"],heartBg:"#f3dde7"},
+"04":{ivory:"#FBF8F1",blush:"#EEF0F5",blush2:"#D8D9E1",maroon:"#1D2D4F",wine:"#2c4270",gold:"#80652B",gold2:"#B49A62",navy:"#101d3a",navy2:"#1b2f5c",ink:"#48546A",heart:["#93a7cc","#54699c","#1D2D4F"],heartBg:"#dde3f0"},
+"05":{ivory:"#FAF7EF",blush:"#EEF0E5",blush2:"#D8D9C7",maroon:"#526B54",wine:"#6b8a6e",gold:"#8B4B30",gold2:"#B76E4C",navy:"#2e3d30",navy2:"#526B54",ink:"#5B5148",heart:["#e0a184","#c47a52","#8B4B30"],heartBg:"#f0e2d4"},
+"06":{ivory:"#FFF9F5",blush:"#F6E6E4",blush2:"#E5C9C4",maroon:"#743B46",wine:"#91505e",gold:"#85554F",gold2:"#B98278",navy:"#452129",navy2:"#743B46",ink:"#6A5152",heart:["#e3b3ab","#c4837a","#743B46"],heartBg:"#f3ded9"},
+"07":{ivory:"#FFFAF2",blush:"#EAF2EF",blush2:"#D1DFD9",maroon:"#155E63",wine:"#1d7a80",gold:"#8B4F2D",gold2:"#B87345",navy:"#0a383c",navy2:"#155E63",ink:"#45605D",heart:["#7fc4c9","#3a9aa1","#155E63"],heartBg:"#d9ecec"},
+"08":{ivory:"#FCF9FF",blush:"#F0EAF8",blush2:"#DDD2EC",maroon:"#51416F",wine:"#6a5791",gold:"#705A92",gold2:"#9C87BC",navy:"#30264a",navy2:"#51416F",ink:"#62566F",heart:["#c4b2e0","#9c87bc","#51416F"],heartBg:"#e7def3"},
+"09":{ivory:"#FAF7F0",blush:"#F1ECE2",blush2:"#D8C9A8",maroon:"#25211D",wine:"#453d34",gold:"#765719",gold2:"#B08D46",navy:"#14110e",navy2:"#25211D",ink:"#514A42",heart:["#d3ba8a","#b08d46","#25211D"],heartBg:"#ece1c8"},
+"10":{ivory:"#FFF8F1",blush:"#FCE9DC",blush2:"#E8CCB6",maroon:"#6A2436",wine:"#8a3349",gold:"#895B2D",gold2:"#C18A52",navy:"#40141f",navy2:"#6A2436",ink:"#694E46",heart:["#eda98a","#d17f52","#6A2436"],heartBg:"#f7e3d2"}
+};
+(function(){
+  const m=location.pathname.match(/^\/(\d{2})-/);
+  const th=m && THEMES[m[1]];
+  if(!th) return;
+  const r=document.documentElement.style;
+  ["ivory","blush","blush2","maroon","wine","gold","gold2","navy","navy2","ink"].forEach(k=>r.setProperty("--"+k,th[k]));
+  window.__heart=th.heart; window.__heartBg=th.heartBg;
+})();
 
 /* ---------- language ---------- */
 function applyLang(){
