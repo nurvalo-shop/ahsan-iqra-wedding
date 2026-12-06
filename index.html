@@ -55,7 +55,7 @@ p.lead{font-size:20px;line-height:1.55;color:var(--ink)}
 .envelope{position:relative;width:min(84vw,340px);height:220px;margin:0 auto 30px;perspective:900px}
 .env-body{position:absolute;inset:0;background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(230,200,122,.6);border-radius:10px;overflow:hidden}
 .env-body::before,.env-body::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 49.6%,rgba(230,200,122,.35) 50%,transparent 50.4%),linear-gradient(-115deg,transparent 49.6%,rgba(230,200,122,.35) 50%,transparent 50.4%)}
-.env-flap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,#2b4170,#1a2c54);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s ease;z-index:2;border-bottom:1px solid rgba(230,200,122,.5)}
+.env-flap{position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,var(--navy2),var(--navy));clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1s ease;z-index:2;border-bottom:1px solid rgba(230,200,122,.5)}
 #gate.opening .env-flap{transform:rotateX(178deg)}
 .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:3;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f2dc9e,var(--gold) 55%,#9a7625);color:#4a3405;display:flex;align-items:center;justify-content:center;font-family:var(--script2);font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.4);transition:opacity .5s,transform .5s}
 #gate.opening .seal{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
