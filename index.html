@@ -15,7 +15,7 @@
 
 :root{
   --ivory:#fff9f1; --blush:#f7e3dc; --blush2:#f3d5cd; --maroon:#5c1628; --wine:#7a2138;
-  --gold:#c39a3b; --gold2:#e6c87a; --navy:#101d3a; --navy2:#1b2f5c; --ink:#3d2430;
+  --gold:#805B16; --gold2:#e6c87a; --navy:#101d3a; --navy2:#1b2f5c; --ink:#3d2430;
   --appW:460px; --radius:22px;
   --serif:"Cormorant Garamond",Georgia,serif; --script:"Great Vibes",cursive;
   --script2:"Dancing Script",cursive; --caps:"Cinzel",serif;
@@ -174,7 +174,6 @@ footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);mar
   <div class="gate-inner">
     <p class="eyebrow" data-t="gateEyebrow"></p>
     <p class="gate-names" id="gateNames"></p>
-    <p class="gate-date">19 · 12 · 2026</p>
     <div class="envelope" aria-hidden="true">
       <div class="env-body"></div><div class="env-flap"></div>
       <div class="seal">A &amp; I</div>
@@ -191,7 +190,6 @@ footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);mar
     <h1 id="groomName"></h1>
     <p class="amp" aria-hidden="true">&amp;</p>
     <h1 id="brideName"></h1>
-    <p class="hero-date">19 · 12 · 2026</p>
     <a class="scroll-cue" href="#countdown"><span data-t="scroll"></span><span class="arrow" aria-hidden="true">⌄</span></a>
   </header>
 
@@ -395,19 +393,19 @@ const T = {
     waName:"Name", waAttend:"Attending", waEvent:"Event", waGuests:"Guests", waMsg:"Message"
   },
   ur: {
-    gateEyebrow:"دعوت نامہ", tapOpen:"کھولنے کے لیے دبائیں",
-    heroWelcome:"اللہ تعالیٰ کے فضل و کرم سے ہم آپ کو شادی کی تقریب میں خوش آمدید کہتے ہیں",
+    gateEyebrow:"دعوتِ تقریبِ نکاح و شادی", tapOpen:"کھولنے کے لیے دبائیں",
+    heroWelcome:"ہم ازدواجی زندگی کا آغاز کر رہے ہیں",
     scroll:"نیچے دیکھیں",
     introEyebrow:"السلام علیکم",
     intro:"مسٹر اینڈ مسز ایم شفیق اپنے پیارے بیٹے احسن کی اقرا امین کے ساتھ شادی کی خوشی میں آپ کی شرکت کے متمنی ہیں۔ دعاؤں، رنگوں اور خوشیوں کی تین شامیں آپ کی منتظر ہیں — آپ کی موجودگی اور دل سے کی گئی دعائیں انہیں مکمل کر دیں گی۔",
-    countEyebrow:"تقریب شروع ہونے میں باقی", countTitle:"خوشیوں کی الٹی گنتی",
+    countEyebrow:"تقریب شروع ہونے میں باقی", countTitle:"آغازِ سفرِ حیات میں باقی وقت",
     days:"دن", hours:"گھنٹے", minutes:"منٹ", seconds:"سیکنڈ",
     countNote:"ہفتہ، 19 دسمبر 2026 شام 7 بجے بارات کی روانگی تک۔",
     verseTrans:"”اور ہم نے تمہیں جوڑوں کی صورت میں پیدا کیا۔“", verseRef:"سورۃ النبأ · 78:8",
-    scratchEyebrow:"تاریخ دیکھنے کے لیے مٹائیں", youreInvited:"آپ مدعو ہیں!",
-    scratchHint:"دل پر انگلی پھیر کر تاریخ ظاہر کریں", revealBtn:"یا یہاں دبا کر تاریخ دیکھیں",
-    venue:"مقام", mapsBtn:"گوگل میپس پر دیکھیں", calBtn:"کیلنڈر میں شامل کریں",
-    cantWait:"ہم آپ کے منتظر رہیں گے",
+    scratchEyebrow:"دل کو چھوئیں اور دعوت نامہ دریافت کریں", youreInvited:"آپ مدعو ہیں!",
+    scratchHint:"دعوت نامہ دیکھنے کے لیے دل کو اپنی انگلی سے صاف کریں", revealBtn:"دعوت نامہ دیکھنے کے لیے یہاں ٹیپ کریں",
+    venue:"مقامِ تقریب", mapsBtn:"گوگل میپس پر مقام دیکھیں", calBtn:"کیلنڈر میں شامل کریں",
+    cantWait:"آپ کی تشریف آوری ہمارے لیے باعثِ مسرت ہوگی",
     departNote:"بارات اسی مقام سے روانہ ہوگی۔",
     evHina:"رسمِ حنا", evHinaFull:"رسمِ حنا (محفلِ میلاد)", evBaraat:"بارات", evWalima:"ولیمہ",
     friday:"جمعہ", saturday:"ہفتہ", sunday:"اتوار",
@@ -423,8 +421,8 @@ const T = {
     notesEyebrow:"محبت کے ساتھ", giftsTitle:"تحائف",
     giftsText:"آپ کی محبت، آپ کی دعائیں اور آپ کی موجودگی ہی ہمارے لیے سب سے بڑا تحفہ ہے۔",
     transTitle:"آمد و رفت",
-    transText:"راستے کے لیے اوپر ہر تقریب میں ”گوگل میپس پر دیکھیں“ دبائیں۔ مقام تک پہنچنے میں مدد چاہیے ہو تو میزبانوں سے رابطہ کریں۔",
-    rsvpEyebrow:"براہ کرم جواب دیں", rsvpTitle:"پیغام بھیجیں",
+    transText:"راستے کے لیے اوپر ہر تقریب میں ”گوگل میپس پر مقام دیکھیں“ دبائیں۔ مقام تک پہنچنے میں مدد چاہیے ہو تو میزبانوں سے رابطہ کریں۔",
+    rsvpEyebrow:"براہ کرم جواب دیں", rsvpTitle:"شرکت کی تصدیق",
     rsvpText:"براہ کرم بتائیں کہ آپ شریک ہو سکیں گے یا نہیں۔",
     fName:"آپ کا نام", nameErr:"براہ کرم اپنا نام لکھیں۔",
     fAttend:"کیا آپ شریک ہوں گے؟", optSelect:"منتخب کریں…",
@@ -433,7 +431,7 @@ const T = {
     fGuests:"مہمانوں کی تعداد", fMsg:"آپ کا پیغام",
     sendBtn:"واٹس ایپ سے بھیجیں",
     sendHint:"اس سے واٹس ایپ کھلے گا اور آپ کا پیغام بھیجنے کے لیے تیار ہوگا۔",
-    footerText:"آپ کی موجودگی اور دعائیں ہماری خوشی کو مکمل کر دیں گی۔",
+    footerText:"آپ کی آمد ہمارے لیے خوشی اور اعزاز کا باعث ہوگی۔",
     footerThanks:"محبت اور شکریے کے ساتھ",
     namePlaceholder:"اپنا پورا نام", msgPlaceholder:"اپنی نیک تمنائیں لکھیں…",
     waHello:"السلام علیکم! احسن اور اقرا امین کی شادی کے لیے جواب۔",
