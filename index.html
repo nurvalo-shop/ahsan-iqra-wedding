@@ -74,7 +74,7 @@ p.lead{font-size:20px;line-height:1.55;color:#5b3a46}
   radial-gradient(90% 55% at 50% 88%,rgba(230,180,110,.5),transparent 60%),
   linear-gradient(180deg,#0d1834 0%,#1b2f5c 45%,#5a3350 78%,#8a5560 100%);padding:70px 28px 90px}
 .hero::before{content:"";position:absolute;inset:18px;border:1px solid rgba(230,200,122,.45);border-radius:220px 220px 18px 18px;pointer-events:none}
-.bismillah{font-family:var(--arabic);font-size:30px;color:var(--gold2);margin-bottom:22px;line-height:1.8}
+.bismillah{font-family:var(--arabic);font-size:34px;color:var(--gold2);margin-bottom:22px;line-height:2.1;letter-spacing:0}
 .hero .welcome{font-size:20px;font-style:italic;max-width:320px;line-height:1.5}
 .hero h1{font-family:var(--script);font-weight:400;font-size:74px;line-height:1.18;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .hero .amp{font-family:var(--script);font-size:44px;color:var(--gold2)}
@@ -96,7 +96,7 @@ body.urdu .hero h1{font-family:var(--urdu);font-size:44px;line-height:1.9}
 
 /* verse */
 .verse{background:linear-gradient(180deg,var(--blush),#fbf0e8)}
-.verse .arabic{font-family:var(--arabic);font-size:44px;color:var(--maroon);line-height:1.9}
+.verse .arabic{font-family:var(--arabic);font-size:52px;color:var(--maroon);line-height:2.2;letter-spacing:0;padding:10px 0}
 .verse .trans{font-size:21px;font-style:italic;margin-top:8px}
 .verse .ref{font-family:var(--caps);letter-spacing:.3em;font-size:11px;color:var(--gold);margin-top:14px;text-transform:uppercase}
 
@@ -161,6 +161,11 @@ footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);mar
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}#petals{display:none}
 }
+body.urdu .welcome,body.urdu .hint,body.urdu .card .note,body.urdu .verse .trans,body.urdu em{font-style:normal}
+body.urdu .eyebrow,body.urdu .vlabel,body.urdu label{letter-spacing:0;text-transform:none}
+body.urdu .btn{letter-spacing:0}
+.count-done{display:none;text-align:center}
+.count-done.show{display:block}
 </style>
 </head>
 <body class="locked">
@@ -188,7 +193,7 @@ footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);mar
     <p class="bismillah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <p class="welcome" data-t="heroWelcome"></p>
     <h1 id="groomName"></h1>
-    <p class="amp" aria-hidden="true">&amp;</p>
+    <p class="amp" aria-hidden="true" data-t="amp"></p>
     <h1 id="brideName"></h1>
     <a class="scroll-cue" href="#countdown"><span data-t="scroll"></span><span class="arrow" aria-hidden="true">⌄</span></a>
   </header>
@@ -208,7 +213,8 @@ footer .fdate{font-family:var(--caps);letter-spacing:.35em;color:var(--gold);mar
       <div class="count-cell"><b id="cdM">0</b><span data-t="minutes"></span></div>
       <div class="count-cell"><b id="cdS">0</b><span data-t="seconds"></span></div>
     </div>
-    <p class="lead" style="margin-top:18px" data-t="countNote"></p>
+    <p class="lead count-done" id="countDone" role="status" data-t="countDone"></p>
+    <p class="lead" id="countNote" style="margin-top:18px" data-t="countNote"></p>
   </section>
 
   <section class="verse reveal">
@@ -320,7 +326,7 @@ const CONFIG = {
   events: [
     {
       id: "hina", titleKey: "evHinaFull", dateLabel: "18 December 2026", dateUrdu: "18 دسمبر 2026",
-      weekdayKey: "friday", timeLabel: "7:00 PM",
+      weekdayKey: "friday", timeLabel: "7:00 PM", timeUrdu: "شام 7 بجے",
       venueName: "", venueAddrKey: "home",
       calStart: "20261218T140000Z", calEnd: "20261218T180000Z", /* 19:00–23:00 PKT */
       calTitle: "Rasm-e-Hina (Mehfil-e-Milad) — Ahsan & Iqra Amin",
@@ -328,7 +334,7 @@ const CONFIG = {
     },
     {
       id: "baraat", titleKey: "evBaraat", dateLabel: "19 December 2026", dateUrdu: "19 دسمبر 2026",
-      weekdayKey: "saturday", timeLabel: "5:00 PM",
+      weekdayKey: "saturday", timeLabel: "5:00 PM", timeUrdu: "شام 5 بجے",
       venueName: "", venueAddrKey: "home", departNote: true,
       calStart: "20261219T120000Z", calEnd: "20261219T160000Z", /* 17:00–21:00 PKT */
       calTitle: "Baraat — Ahsan weds Iqra Amin",
@@ -336,7 +342,7 @@ const CONFIG = {
     },
     {
       id: "walima", titleKey: "evWalima", dateLabel: "20 December 2026", dateUrdu: "20 دسمبر 2026",
-      weekdayKey: "sunday", timeLabel: "6:00 PM",
+      weekdayKey: "sunday", timeLabel: "6:00 PM", timeUrdu: "شام 6 بجے",
       venueNameKey: "walima", venueAddrKey: "walima",
       calStart: "20261220T130000Z", calEnd: "20261220T170000Z", /* 18:00–22:00 PKT */
       calTitle: "Walima — Ahsan & Iqra Amin",
@@ -355,7 +361,7 @@ const T = {
     intro:"Mr. & Mrs. M. Shafique request the honour of your presence as their beloved son Ahsan weds Iqra Amin. Three evenings of prayer, colour and joy await — your presence and heartfelt duas will make them complete.",
     countEyebrow:"The celebration begins in", countTitle:"Counting Down to Forever",
     days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
-    countNote:"Until the Baraat departs on Saturday, 19 December 2026 at 7:00 PM.",
+    countNote:"Until the Baraat departs on Saturday, 19 December 2026 at 7:00 PM.", countDone:"Alhamdulillah — the celebration has begun. May Allah bless the couple.",
     verseTrans:"“And We created you in pairs.”", verseRef:"Surah An-Naba · 78:8",
     scratchEyebrow:"Scratch to reveal", youreInvited:"You're Invited!",
     scratchHint:"Scratch the heart with your finger", revealBtn:"Tap here to reveal instead",
@@ -390,7 +396,8 @@ const T = {
     footerThanks:"With love & gratitude",
     namePlaceholder:"Your full name", msgPlaceholder:"Write your wishes…",
     waHello:"Assalam-o-Alaikum! RSVP for the wedding of Ahsan & Iqra Amin.",
-    waName:"Name", waAttend:"Attending", waEvent:"Event", waGuests:"Guests", waMsg:"Message"
+    waName:"Name", waAttend:"Attending", waEvent:"Event", waGuests:"Guests", waMsg:"Message",
+    musicPlay:"Play music", musicPause:"Pause music", amp:"&", scratchCard:"date scratch card"
   },
   ur: {
     gateEyebrow:"دعوتِ تقریبِ نکاح و شادی", tapOpen:"کھولنے کے لیے دبائیں",
@@ -400,7 +407,7 @@ const T = {
     intro:"مسٹر اینڈ مسز ایم شفیق اپنے پیارے بیٹے احسن کی اقرا امین کے ساتھ شادی کی خوشی میں آپ کی شرکت کے متمنی ہیں۔ دعاؤں، رنگوں اور خوشیوں کی تین شامیں آپ کی منتظر ہیں — آپ کی موجودگی اور دل سے کی گئی دعائیں انہیں مکمل کر دیں گی۔",
     countEyebrow:"تقریب شروع ہونے میں باقی", countTitle:"آغازِ سفرِ حیات میں باقی وقت",
     days:"دن", hours:"گھنٹے", minutes:"منٹ", seconds:"سیکنڈ",
-    countNote:"ہفتہ، 19 دسمبر 2026 شام 7 بجے بارات کی روانگی تک۔",
+    countNote:"ہفتہ، 19 دسمبر 2026 شام 7 بجے بارات کی روانگی تک۔", countDone:"الحمدللہ، تقریب کا آغاز ہو چکا ہے۔ اللہ تعالیٰ جوڑے کو برکتوں سے نوازے۔",
     verseTrans:"”اور ہم نے تمہیں جوڑوں کی صورت میں پیدا کیا۔“", verseRef:"سورۃ النبأ · 78:8",
     scratchEyebrow:"دل کو چھوئیں اور دعوت نامہ دریافت کریں", youreInvited:"آپ مدعو ہیں!",
     scratchHint:"دعوت نامہ دیکھنے کے لیے دل کو اپنی انگلی سے صاف کریں", revealBtn:"دعوت نامہ دیکھنے کے لیے یہاں ٹیپ کریں",
@@ -435,7 +442,8 @@ const T = {
     footerThanks:"محبت اور شکریے کے ساتھ",
     namePlaceholder:"اپنا پورا نام", msgPlaceholder:"اپنی نیک تمنائیں لکھیں…",
     waHello:"السلام علیکم! احسن اور اقرا امین کی شادی کے لیے جواب۔",
-    waName:"نام", waAttend:"شرکت", waEvent:"تقریب", waGuests:"مہمان", waMsg:"پیغام"
+    waName:"نام", waAttend:"شرکت", waEvent:"تقریب", waGuests:"مہمان", waMsg:"پیغام",
+    musicPlay:"موسیقی چلائیں", musicPause:"توقف", amp:"و", scratchCard:"تاریخ دیکھنے کے لیے دل"
   }
 };
 
@@ -477,9 +485,9 @@ function buildEvents(){
         <div class="scratch-under">
           <span class="d1">${esc(date)}</span>
           <span class="d2">${esc(t(ev.weekdayKey))}</span>
-          <span class="d3">${esc(ev.timeLabel)}</span>
+          <span class="d3">${esc(lang==="ur" ? ev.timeUrdu : ev.timeLabel)}</span>
         </div>
-        <canvas aria-label="${esc(t(ev.titleKey))} date scratch card"></canvas>
+        <canvas aria-label="${esc(t(ev.titleKey))} — ${esc(t("scratchCard"))}"></canvas>
       </div>
       <p class="hint">${esc(t("scratchHint"))}</p>
       <button type="button" class="reveal-btn" data-reveal="${ev.id}">${esc(t("revealBtn"))}</button>
@@ -503,7 +511,7 @@ function buildEvents(){
       <h3>${esc(t(ev.titleKey))}</h3>
       <p class="when">${esc(t(ev.weekdayKey))} · ${esc(date)}</p>
       <ul class="timeline">
-        ${ev.timeline.map(([time,key])=>`<li><time>${esc(time)}</time><span>${esc(t(key))}</span></li>`).join("")}
+        ${ev.timeline.map(([time,key])=>`<li><time>${esc(lang==="ur" ? time.replace("7:00 PM","شام 7 بجے").replace("10:00 PM","رات 10 بجے").replace("5:00 PM","شام 5 بجے").replace("6:00 PM","شام 6 بجے").replace("8:00 PM","رات 8 بجے") : time)}</time><span>${esc(t(key))}</span></li>`).join("")}
       </ul>
       <p class="note">${esc(t(ev.noteKey))}</p>
     </article>`;
@@ -512,7 +520,7 @@ function buildEvents(){
   $("#contactCards").innerHTML = CONFIG.contacts.map(c=>`
     <div class="contact">
       <p class="cname">${esc(lang==="ur" ? c.nameUrdu : c.name)}</p>
-      <p class="cphone">${esc(c.phoneDisplay)}</p>
+      <p class="cphone" dir="ltr">${esc(c.phoneDisplay)}</p>
       <div class="btn-row" style="margin-top:0">
         <a class="btn primary" href="tel:+${c.phoneIntl}">☎ ${esc(t("callBtn"))}</a>
         <a class="btn" href="https://api.whatsapp.com/send?phone=${c.phoneIntl}">✉ ${esc(t("waBtn"))}</a>
@@ -602,8 +610,8 @@ function applyLang(){
   const bride = lang==="ur" ? CONFIG.brideUrdu : CONFIG.bride;
   $("#groomName").textContent = groom;
   $("#brideName").textContent = bride;
-  $("#gateNames").textContent = groom + " & " + bride;
-  $("#footerNames").textContent = groom + " & " + bride;
+  $("#gateNames").textContent = groom + " " + t("amp") + " " + bride;
+  $("#footerNames").textContent = groom + " " + t("amp") + " " + bride;
   $("#introText").textContent = t("intro");
   $("#hostsName").textContent = lang==="ur" ? CONFIG.hostsUrdu : CONFIG.hosts;
   $("#fName").placeholder = t("namePlaceholder");
@@ -611,6 +619,9 @@ function applyLang(){
   const lb=$("#langBtn");
   lb.textContent = lang==="ur" ? "English" : "اردو";
   lb.setAttribute("aria-label", lang==="ur" ? "Switch language to English" : "Switch language to Urdu");
+  $("#gate").setAttribute("aria-label", lang==="ur" ? "دعوت نامے کا لفافہ" : "Wedding invitation envelope");
+  document.querySelector(".count-grid").setAttribute("aria-label", lang==="ur" ? "بارات تک باقی وقت" : "Countdown to the Baraat");
+  if(typeof setMusicUI==="function") setMusicUI();
   buildEvents();
 }
 $("#langBtn").addEventListener("click",()=>{ lang = lang==="en" ? "ur" : "en"; applyLang(); });
@@ -618,7 +629,13 @@ $("#langBtn").addEventListener("click",()=>{ lang = lang==="en" ? "ur" : "en"; a
 /* ---------- countdown ---------- */
 const target = new Date(CONFIG.countdownTarget).getTime();
 function tick(){
-  let diff = Math.max(0, target - Date.now());
+  let diff = target - Date.now();
+  if(diff <= 0){
+    document.querySelector(".count-grid").style.display="none";
+    $("#countNote").style.display="none";
+    $("#countDone").classList.add("show");
+    return;
+  }
   const d=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24, m=Math.floor(diff/6e4)%60, s=Math.floor(diff/1e3)%60;
   $("#cdD").textContent=d; $("#cdH").textContent=h; $("#cdM").textContent=m; $("#cdS").textContent=s;
 }
@@ -631,6 +648,7 @@ function setMusicUI(){
   const playing=!audio.paused;
   musicBtn.textContent=playing?"❚❚":"♪";
   musicBtn.setAttribute("aria-pressed",String(playing));
+  musicBtn.setAttribute("aria-label", playing ? t("musicPause") : t("musicPlay"));
 }
 audio.addEventListener("play",setMusicUI);
 audio.addEventListener("pause",setMusicUI);
