@@ -361,7 +361,7 @@ const T = {
     intro:"Mr. & Mrs. M. Shafique request the honour of your presence as their beloved son Ahsan weds Iqra Amin. Three evenings of prayer, colour and joy await — your presence and heartfelt duas will make them complete.",
     countEyebrow:"The celebration begins in", countTitle:"Counting Down to Forever",
     days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
-    countNote:"Until the Baraat departs on Saturday, 19 December 2026 at 7:00 PM.", countDone:"Alhamdulillah — the celebration has begun. May Allah bless the couple.",
+    countNote:"Until the Baraat departs on Saturday, 19 December 2026 at 7:00 PM.", countNoteHina:"Until Rasm-e-Hina (Mehfil-e-Milad) on Friday, 18 December 2026 at 7:00 PM.", countNoteWalima:"Until the Walima on Sunday, 20 December 2026 at 6:00 PM.", introFiltered:"Mr. & Mrs. M. Shafique request the honour of your presence as their beloved son Ahsan weds Iqra Amin. A celebration of prayer, colour and joy awaits — your presence and heartfelt duas will make it complete.", countDone:"Alhamdulillah — the celebration has begun. May Allah bless the couple.",
     verseTrans:"“And We created you in pairs.”", verseRef:"Surah An-Naba · 78:8",
     scratchEyebrow:"Scratch to reveal", youreInvited:"You're Invited!",
     scratchHint:"Scratch the heart with your finger", revealBtn:"Tap here to reveal instead",
@@ -407,7 +407,7 @@ const T = {
     intro:"مسٹر اینڈ مسز ایم شفیق اپنے پیارے بیٹے احسن کی اقرا امین کے ساتھ شادی کی خوشی میں آپ کی شرکت کے متمنی ہیں۔ دعاؤں، رنگوں اور خوشیوں کی تین شامیں آپ کی منتظر ہیں — آپ کی موجودگی اور دل سے کی گئی دعائیں انہیں مکمل کر دیں گی۔",
     countEyebrow:"تقریب شروع ہونے میں باقی", countTitle:"آغازِ سفرِ حیات میں باقی وقت",
     days:"دن", hours:"گھنٹے", minutes:"منٹ", seconds:"سیکنڈ",
-    countNote:"ہفتہ، 19 دسمبر 2026 شام 7 بجے بارات کی روانگی تک۔", countDone:"الحمدللہ، تقریب کا آغاز ہو چکا ہے۔ اللہ تعالیٰ جوڑے کو برکتوں سے نوازے۔",
+    countNote:"ہفتہ، 19 دسمبر 2026 شام 7 بجے بارات کی روانگی تک۔", countNoteHina:"جمعہ، 18 دسمبر 2026 شام 7 بجے رسمِ حنا (محفلِ میلاد) تک۔", countNoteWalima:"اتوار، 20 دسمبر 2026 شام 6 بجے ولیمہ تک۔", introFiltered:"مسٹر اینڈ مسز ایم شفیق اپنے پیارے بیٹے احسن کی اقرا امین کے ساتھ شادی کی خوشی میں آپ کی شرکت کے متمنی ہیں۔ دعاؤں، رنگوں اور خوشیوں کی یہ تقریب آپ کی منتظر ہے — آپ کی موجودگی اور دل سے کی گئی دعائیں اسے مکمل کر دیں گی۔", countDone:"الحمدللہ، تقریب کا آغاز ہو چکا ہے۔ اللہ تعالیٰ جوڑے کو برکتوں سے نوازے۔",
     verseTrans:"”اور ہم نے تمہیں جوڑوں کی صورت میں پیدا کیا۔“", verseRef:"سورۃ النبأ · 78:8",
     scratchEyebrow:"دل کو چھوئیں اور دعوت نامہ دریافت کریں", youreInvited:"آپ مدعو ہیں!",
     scratchHint:"دعوت نامہ دیکھنے کے لیے دل کو اپنی انگلی سے صاف کریں", revealBtn:"دعوت نامہ دیکھنے کے لیے یہاں ٹیپ کریں",
@@ -453,6 +453,21 @@ const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function t(k){ return T[lang][k] || k; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
+
+/* ---------- per-guest event filter (?mehndi / ?baraat-walima / ?event=walima) ---------- */
+const EVENT_CODES={mehndi:"hina",hina:"hina",baraat:"baraat",walima:"walima"};
+const EVENT_COUNTDOWN={hina:"2026-12-18T19:00:00+05:00",baraat:"2026-12-19T19:00:00+05:00",walima:"2026-12-20T18:00:00+05:00"};
+const EVENT_COUNT_NOTE={hina:"countNoteHina",baraat:"countNote",walima:"countNoteWalima"};
+const shownEventIds=(()=>{
+  const params=new URLSearchParams(location.search);
+  let raw=(params.get("event")||params.get("events")||"").toLowerCase();
+  if(!raw){ for(const k of params.keys()){ if(EVENT_CODES[k.toLowerCase()]||k.includes("-")){ raw=k.toLowerCase(); break; } } }
+  const ids=[...new Set(raw.split(/[^a-z]+/).map(x=>EVENT_CODES[x]).filter(Boolean))];
+  return (ids.length && ids.length<3) ? ids : null; /* null = all events (no/unknown code) */
+})();
+function shownEvents(){ return shownEventIds ? CONFIG.events.filter(ev=>shownEventIds.includes(ev.id)) : CONFIG.events; }
+function countdownEvent(){ return shownEventIds ? shownEvents()[0] : CONFIG.events.find(ev=>ev.id==="baraat"); }
+
 /* ---------- build events / program / contacts ---------- */
 function venueText(ev){
   if(ev.venueAddrKey === "walima"){
@@ -473,7 +488,7 @@ function calLink(ev){
 }
 
 function buildEvents(){
-  $("#eventSections").innerHTML = CONFIG.events.map((ev,i)=>{
+  $("#eventSections").innerHTML = shownEvents().map((ev,i)=>{
     const v = venueText(ev);
     const date = lang==="ur" ? ev.dateUrdu : ev.dateLabel;
     return `<section class="event ${i%2?"alt":""} reveal" id="ev-${ev.id}">
@@ -505,7 +520,7 @@ function buildEvents(){
     </section>`;
   }).join("");
 
-  $("#programCards").innerHTML = CONFIG.events.map(ev=>{
+  $("#programCards").innerHTML = shownEvents().map(ev=>{
     const date = lang==="ur" ? ev.dateUrdu : ev.dateLabel;
     return `<article class="card">
       <h3>${esc(t(ev.titleKey))}</h3>
@@ -635,7 +650,12 @@ function applyLang(){
   $("#brideName").textContent = bride;
   $("#gateNames").textContent = groom + " " + t("amp") + " " + bride;
   $("#footerNames").textContent = groom + " " + t("amp") + " " + bride;
-  $("#introText").textContent = t("intro");
+  $("#introText").textContent = t(shownEventIds ? "introFiltered" : "intro");
+  $("#countNote").textContent = t(EVENT_COUNT_NOTE[countdownEvent().id]);
+  const fdate=document.querySelector(".fdate"); if(fdate) fdate.textContent = countdownEvent().dateLabel.split(" ")[0] + " · 12 · 2026";
+  const evSel=$("#fEvent"), prevEv=evSel.value;
+  evSel.innerHTML = (shownEventIds ? "" : `<option value="all">${esc(t("optAll"))}</option>`) + shownEvents().map(ev=>`<option value="${ev.id}">${esc(t(ev.id==="hina"?"evHina":ev.titleKey))}</option>`).join("");
+  if([...evSel.options].some(o=>o.value===prevEv)) evSel.value=prevEv;
   $("#hostsName").textContent = lang==="ur" ? CONFIG.hostsUrdu : CONFIG.hosts;
   $("#fName").placeholder = t("namePlaceholder");
   $("#fMsg").placeholder = t("msgPlaceholder");
@@ -643,14 +663,14 @@ function applyLang(){
   lb.textContent = lang==="ur" ? "English" : "اردو";
   lb.setAttribute("aria-label", lang==="ur" ? "Switch language to English" : "Switch language to Urdu");
   $("#gate").setAttribute("aria-label", lang==="ur" ? "دعوت نامے کا لفافہ" : "Wedding invitation envelope");
-  document.querySelector(".count-grid").setAttribute("aria-label", lang==="ur" ? "بارات تک باقی وقت" : "Countdown to the Baraat");
+  document.querySelector(".count-grid").setAttribute("aria-label", lang==="ur" ? t(countdownEvent().titleKey)+" تک باقی وقت" : "Countdown to "+t(countdownEvent().titleKey));
   if(typeof setMusicUI==="function") setMusicUI();
   buildEvents();
 }
 $("#langBtn").addEventListener("click",()=>{ lang = lang==="en" ? "ur" : "en"; applyLang(); });
 
 /* ---------- countdown ---------- */
-const target = new Date(CONFIG.countdownTarget).getTime();
+const target = new Date(shownEventIds ? EVENT_COUNTDOWN[countdownEvent().id] : CONFIG.countdownTarget).getTime();
 function tick(){
   let diff = target - Date.now();
   if(diff <= 0){
